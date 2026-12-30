@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Steady">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14201f" media="(prefers-color-scheme: dark)">
+<title>Steady</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="home" class="screen">
+    <p class="label">Current streak</p>
+    <p class="big"><span id="days">0</span> <small id="daysWord">days</small></p>
+    <p class="muted" id="since"></p>
+    <button class="primary huge" id="urgeBtn">I have an urge</button>
+    <button class="quiet" id="slipBtn">I slipped</button>
+    <dl class="stats">
+      <div><dt>Best streak</dt><dd id="best"></dd></div>
+      <div><dt>Last 30 days</dt><dd id="month"></dd></div>
+      <div><dt>Urges passed</dt><dd id="passed"></dd></div>
+    </dl>
+    <div id="homeReasons"></div>
+  </section>
+
+  <section id="urge" class="screen" hidden>
+    <h1>Let it pass</h1>
+    <p class="muted">An urge rises, peaks and fades. You only have to wait it out.</p>
+    <div class="breath" aria-hidden="true"><div class="ring"></div><span id="clock">10:00</span></div>
+    <p class="cue" id="cue">Breathe in slowly, then out for longer.</p>
+    <ol class="moves">
+      <li>Stand up and leave the room you're in.</li>
+      <li>Go where other people are, or go outside.</li>
+      <li>Cold water on your face, or 20 push-ups.</li>
+    </ol>
+    <a class="button primary" id="callBtn" hidden></a>
+    <a class="button" id="textBtn" hidden></a>
+    <div id="urgeReasons"></div>
+    <button class="primary" id="passedBtn">It passed</button>
+    <button id="moreBtn">Give me 10 more minutes</button>
+    <button class="quiet" id="urgeSlipBtn">I slipped</button>
+  </section>
+
+  <section id="record" class="screen" hidden>
+    <h1 id="recTitle"></h1>
+    <p class="muted" id="recText"></p>
+    <form id="recForm">
+      <div id="whenWrap"><label for="when">When was it?</label><input type="datetime-local" id="when"></div>
+      <fieldset><legend>What set it off?</legend><div class="chips" id="triggers"></div></fieldset>
+      <fieldset><legend>Where were you?</legend><div class="chips" id="places"></div></fieldset>
+      <label for="note">What could you change next time? (optional)</label>
+      <textarea id="note" rows="3" maxlength="500"></textarea>
+      <p class="error" id="recError" role="alert"></p>
+      <button class="primary" type="submit">Save</button>
+      <button class="quiet" type="button" id="recCancel">Cancel</button>
+    </form>
+  </section>
+
+  <section id="patterns" class="screen" hidden>
+    <h1>Patterns</h1>
+    <div id="insights"></div>
+    <h2>History</h2>
+    <ul id="history" class="history"></ul>
+  </section>
+
+  <section id="setup" class="screen" hidden>
+    <h1>Setup</h1>
+    <form id="setForm">
+      <label for="start">Counting from</label>
+      <input type="date" id="start" required>
+      <label for="reasons">Why I'm doing this (one per line)</label>
+      <textarea id="reasons" rows="4" maxlength="1000" placeholder="To be present with people I care about"></textarea>
+      <label for="cname">Someone I can contact</label>
+      <input id="cname" maxlength="60" autocomplete="off" placeholder="Name">
+      <label for="cphone">Their phone number</label>
+      <input id="cphone" type="tel" maxlength="30" autocomplete="off">
+      <p class="error" id="setError" role="alert"></p>
+      <button class="primary" type="submit">Save</button>
+      <p class="ok" id="setOk" role="status"></p>
+    </form>
+    <h2>Make it harder</h2>
+    <p class="muted">Each one puts time between an urge and acting on it.</p>
+    <div id="checks"></div>
+    <h2>Your data</h2>
+    <p class="muted">Everything stays on this phone. Nothing is sent anywhere.</p>
+    <button class="quiet danger" id="eraseBtn">Erase everything</button>
+  </section>
+</main>
+<nav id="nav" aria-label="Main">
+  <button data-go="home">Today</button>
+  <button data-go="patterns">Patterns</button>
+  <button data-go="setup">Setup</button>
+</nav>
+<script type="module" src="app.js"></script>
+</body>
+</html>
